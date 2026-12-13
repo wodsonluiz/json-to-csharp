@@ -1,5 +1,17 @@
 # Change Log
 
+## [1.1.2] — Unreleased
+
+### Changed
+
+- Set the extension homepage to https://json-to-csharp.wodson.net.
+- Align Node.js type definitions with the Node 22 extension bundle target.
+- Retire the expired dependency exception; every dependency finding now blocks release.
+- Preserve protected OIDC publishing and the complete build, lint, test, CodeQL, secret and VSIX gates.
+
+Publication is pending website validation, protected Marketplace approval and public version confirmation.
+
+
 ## [1.1.1] — 2026-11-25
 
 ### Fixed

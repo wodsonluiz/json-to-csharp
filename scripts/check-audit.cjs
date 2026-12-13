@@ -10,6 +10,7 @@ function checkAudit(report, lock, exception, now = Date.now()) {
   const entries = Object.entries(report.vulnerabilities);
   assert.equal(entries.length, report.metadata.vulnerabilities.total, 'Inconsistent audit report');
   if (!entries.length) return 0;
+  assert.ok(exception, 'No dependency exceptions are active; all findings must be fixed');
   assert.ok(Number.isFinite(Date.parse(exception.expires)) && now <= Date.parse(exception.expires),
     'Dependency exception expired or invalid');
   assert.equal(exception.severity, 'moderate');

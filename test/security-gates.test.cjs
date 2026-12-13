@@ -5,7 +5,14 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { checkAudit } = require('../scripts/check-audit.cjs');
-const policy = require('../.github/security/audit-exceptions.json');
+// Historical fixture tests the exception validator without enabling an exception.
+const policy = {advisory:'https://github.com/advisories/GHSA-g3hv-75wg-m249', severity:'moderate', packages:['minimatch'], expires:'2026-11-30T23:59:59Z'};
+
+test('current policy has no exceptions and rejects dependency findings', () => {
+  const current = require('../.github/security/audit-exceptions.json');
+  assert.equal(current, null);
+  assert.throws(() => checkAudit(moderate(), lock, current, now));
+});
 const now = Date.parse('2026-10-31T00:00:00Z');
 const lock = {packages:{'node_modules/minimatch':{dev:true}}};
 const moderate = () => ({metadata:{vulnerabilities:{total:1}}, vulnerabilities:{minimatch:{

@@ -14,6 +14,8 @@
 
 ![Real VS Code demonstration: open employee.json, generate a C# class and record, then convert the same JSON to XML and YAML.](docs/demo.gif)
 
+[Official website](https://json-to-csharp.wodson.net) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+
 ## Features
 
 - **Four outputs, one workflow.** Generate DTO classes or records, or export YAML and XML.
@@ -153,7 +155,7 @@ The [demo capture notes](docs/demo.md) describe the real recording. Maintainers 
 
 ## Security
 
-Read [SECURITY.md](SECURITY.md) for release controls, credential handling, and the time-limited development-dependency exception. Security gates reject new or unapproved findings; a passing build does not mean every dependency advisory is absent.
+Read [SECURITY.md](SECURITY.md) for release controls, credential handling, and the dependency policy with no active exceptions. Security gates reject new or unapproved findings; a passing build does not mean every dependency advisory is absent.
 
 ## License
 
